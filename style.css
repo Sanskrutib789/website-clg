@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Info Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .scroll-wrap { height: 100%; overflow: auto; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    .stat-card:hover { transform: translateY(-6px); }
+    .program-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .hero-pattern {
+      background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+    }
+    .grain::after {
+      content: ''; position: absolute; inset: 0; opacity: 0.03; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    nav a { position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; transition: width 0.3s; }
+    nav a:hover::after { width: 100%; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app" class="scroll-wrap w-full" style="background-color:#FAF7F2;">
+   <!-- Navigation -->
+   <header id="nav-bar" class="sticky top-0 z-50 backdrop-blur-md border-b" style="background:rgba(255,255,255,0.95); border-color:#E0E0E0;">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color:#1A1A1A;">
+       <i data-lucide="graduation-cap" style="color:#FFFFFF;" class="w-5 h-5"></i>
+      </div><span id="site-title" class="font-display font-bold text-xl" style="color:#1A1A1A;">NIFT Delhi</span>
+     </div>
+     <nav class="hidden md:flex items-center gap-8">
+      <a href="#academics" class="text-sm font-semibold tracking-wide uppercase" style="color:#1A1A1A;" onclick="event.preventDefault(); document.getElementById('academics').scrollIntoView({behavior:'smooth'})">Academics</a> <a href="#campus" class="text-sm font-semibold tracking-wide uppercase" style="color:#1A1A1A;" onclick="event.preventDefault(); document.getElementById('campus').scrollIntoView({behavior:'smooth'})">Campus</a> <a href="#admissions" class="text-sm font-semibold tracking-wide uppercase" style="color:#1A1A1A;" onclick="event.preventDefault(); document.getElementById('admissions').scrollIntoView({behavior:'smooth'})">Admissions</a> <a href="#cta" class="text-sm font-semibold tracking-wide uppercase px-5 py-2 rounded-full" style="background-color:#E94B8F; color:#FFFFFF;" onclick="event.preventDefault(); document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Apply Now</a>
+     </nav><button id="mobile-toggle" class="md:hidden" style="color:#1A1A1A;" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3">
+     <a href="#academics" class="text-sm font-semibold py-2" style="color:#1A1A1A;" onclick="event.preventDefault(); document.getElementById('academics').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.add('hidden')">Academics</a> <a href="#campus" class="text-sm font-semibold py-2" style="color:#1A1A1A;" onclick="event.preventDefault(); document.getElementById('campus').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.add('hidden')">Campus</a> <a href="#admissions" class="text-sm font-semibold py-2" style="color:#1A1A1A;" onclick="event.preventDefault(); document.getElementById('admissions').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.add('hidden')">Admissions</a> <a href="#cta" class="text-sm font-semibold py-2 px-5 rounded-full text-center" style="background-color:#E94B8F; color:#FFFFFF;" onclick="event.preventDefault(); document.getElementById('cta').scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-menu').classList.add('hidden')">Apply Now</a>
+    </div>
+   </header><!-- Hero -->
+   <section class="relative hero-pattern grain overflow-hidden" style="background-color:#1A1A1A;">
+    <div class="max-w-7xl mx-auto px-6 py-24 md:py-36 relative z-10">
+     <div class="max-w-3xl">
+      <p class="text-sm font-semibold tracking-[0.3em] uppercase mb-6" style="color:#E94B8F;">Est. 1989 · India's Premier Fashion Institute</p>
+      <h1 id="hero-heading" class="font-display font-900 text-4xl md:text-6xl lg:text-7xl leading-[1.05] mb-6" style="color:#FFFFFF;">Craft Your Creative Legacy</h1>
+      <p id="hero-subtext" class="text-lg md:text-xl leading-relaxed mb-10 max-w-xl" style="color:rgba(255,255,255,0.75);">Master the art of fashion design at India's most prestigious design institution in the heart of New Delhi.</p>
+      <div class="flex flex-wrap gap-4">
+       <a href="#cta" onclick="event.preventDefault(); document.getElementById('cta').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm transition-all hover:scale-105" style="background-color:#E94B8F; color:#FFFFFF;"> Start Your Journey <i data-lucide="arrow-right" class="w-4 h-4"></i> </a> <a href="#academics" onclick="event.preventDefault(); document.getElementById('academics').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm border-2 transition-all hover:scale-105" style="border-color:rgba(255,255,255,0.3); color:#FFFFFF;"> Explore Programs </a>
+      </div>
+     </div>
+    </div><!-- Decorative shapes -->
+    <div class="absolute top-10 right-10 w-64 h-64 rounded-full opacity-10" style="background:#E94B8F; filter:blur(80px);"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-5" style="background:#FFFFFF; filter:blur(100px);"></div>
+   </section><!-- Stats -->
+   <section class="relative -mt-12 z-20 max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+     <div class="stat-card rounded-2xl p-6 text-center transition-all duration-300 shadow-lg" style="background-color:#FFFFFF; border:1px solid #E8E8E8;">
+      <p class="font-display font-bold text-3xl md:text-4xl" style="color:#E94B8F;">12:1</p>
+      <p class="text-sm font-medium mt-1" style="color:#666666;">Student-Faculty Ratio</p>
+     </div>
+     <div class="stat-card rounded-2xl p-6 text-center transition-all duration-300 shadow-lg" style="background-color:#FFFFFF; border:1px solid #E8E8E8;">
+      <p class="font-display font-bold text-3xl md:text-4xl" style="color:#E94B8F;">94%</p>
+      <p class="text-sm font-medium mt-1" style="color:#666666;">Graduation Rate</p>
+     </div>
+     <div class="stat-card rounded-2xl p-6 text-center transition-all duration-300 shadow-lg" style="background-color:#FFFFFF; border:1px solid #E8E8E8;">
+      <p class="font-display font-bold text-3xl md:text-4xl" style="color:#E94B8F;">80+</p>
+      <p class="text-sm font-medium mt-1" style="color:#666666;">Programs Offered</p>
+     </div>
+     <div class="stat-card rounded-2xl p-6 text-center transition-all duration-300 shadow-lg" style="background-color:#FFFFFF; border:1px solid #E8E8E8;">
+      <p class="font-display font-bold text-3xl md:text-4xl" style="color:#E94B8F;">45k+</p>
+      <p class="text-sm font-medium mt-1" style="color:#666666;">Alumni Network</p>
+     </div>
+    </div>
+   </section><!-- Academics -->
+   <section id="academics" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="fade-up">
+     <p class="text-sm font-semibold tracking-[0.25em] uppercase mb-3" style="color:#E94B8F;">What We Offer</p>
+     <h2 id="academics-title" class="font-display font-bold text-3xl md:text-5xl mb-4" style="color:#1A1A1A;">Academic Excellence</h2>
+     <p class="text-lg max-w-2xl mb-12" style="color:#666666;">Rigorous programs designed to challenge your thinking and prepare you for an impactful career.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+     <div class="program-card fade-up rounded-2xl p-8 transition-all duration-300" style="background:#FFFFFF; border:1px solid #E8E8E8;">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background-color:#1A1A1A;">
+       <i data-lucide="flask-conical" class="w-6 h-6" style="color:#FFFFFF;"></i>
+      </div>
+      <h3 class="font-display font-bold text-xl mb-3" style="color:#1A1A1A;">Fashion Design</h3>
+      <p class="text-sm leading-relaxed mb-4" style="color:#666666;">Master cutting-edge design techniques with hands-on projects and collaboration with international fashion houses.</p>
+      <div class="flex flex-wrap gap-2">
+       <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Apparel</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Accessories</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Collections</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">+more</span>
+      </div>
+     </div>
+     <div class="program-card fade-up rounded-2xl p-8 transition-all duration-300" style="background:#FFFFFF; border:1px solid #E8E8E8; transition-delay:0.1s;">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background-color:#1A1A1A;">
+       <i data-lucide="palette" class="w-6 h-6" style="color:#FFFFFF;"></i>
+      </div>
+      <h3 class="font-display font-bold text-xl mb-3" style="color:#1A1A1A;">Textile Design</h3>
+      <p class="text-sm leading-relaxed mb-4" style="color:#666666;">Explore print, weave, and dyeing techniques through sustainable practices and innovative material exploration.</p>
+      <div class="flex flex-wrap gap-2">
+       <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Prints</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Weaves</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Dyeing</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">+more</span>
+      </div>
+     </div>
+     <div class="program-card fade-up rounded-2xl p-8 transition-all duration-300" style="background:#FFFFFF; border:1px solid #E8E8E8; transition-delay:0.2s;">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background-color:#1A1A1A;">
+       <i data-lucide="briefcase" class="w-6 h-6" style="color:#FFFFFF;"></i>
+      </div>
+      <h3 class="font-display font-bold text-xl mb-3" style="color:#1A1A1A;">Fashion Entrepreneurship</h3>
+      <p class="text-sm leading-relaxed mb-4" style="color:#666666;">Real-world business experience and internship pathways with leading fashion brands and startups worldwide.</p>
+      <div class="flex flex-wrap gap-2">
+       <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Startups</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Marketing</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">Luxury</span> <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:#F5F5F5; color:#666666;">+more</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Campus Life -->
+   <section id="campus" class="relative grain overflow-hidden" style="background-color:#1A1A1A;">
+    <div class="max-w-7xl mx-auto px-6 py-24 relative z-10">
+     <div class="fade-up">
+      <p class="text-sm font-semibold tracking-[0.25em] uppercase mb-3" style="color:#E94B8F;">Beyond the Classroom</p>
+      <h2 id="campus-title" class="font-display font-bold text-3xl md:text-5xl mb-4" style="color:#FFFFFF;">Design Studio Life</h2>
+      <p class="text-lg max-w-2xl mb-12" style="color:rgba(255,255,255,0.7);">A vibrant community where you'll forge lifelong connections and discover your creative voice.</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="fade-up rounded-2xl p-6" style="background:rgba(233,75,143,0.1); border:1px solid rgba(233,75,143,0.2);">
+       <i data-lucide="palette" class="w-8 h-8 mb-4" style="color:#E94B8F;"></i>
+       <h3 class="font-display font-bold text-lg mb-2" style="color:#FFFFFF;">Design Labs</h3>
+       <p class="text-sm" style="color:rgba(255,255,255,0.65);">State-of-the-art studios equipped with digital and traditional design tools.</p>
+      </div>
+      <div class="fade-up rounded-2xl p-6" style="background:rgba(233,75,143,0.1); border:1px solid rgba(233,75,143,0.2); transition-delay:0.1s;">
+       <i data-lucide="sparkles" class="w-8 h-8 mb-4" style="color:#E94B8F;"></i>
+       <h3 class="font-display font-bold text-lg mb-2" style="color:#FFFFFF;">Fashion Shows</h3>
+       <p class="text-sm" style="color:rgba(255,255,255,0.65);">Showcase your work at exhibitions and international fashion capitals.</p>
+      </div>
+      <div class="fade-up rounded-2xl p-6" style="background:rgba(233,75,143,0.1); border:1px solid rgba(233,75,143,0.2); transition-delay:0.2s;">
+       <i data-lucide="users" class="w-8 h-8 mb-4" style="color:#E94B8F;"></i>
+       <h3 class="font-display font-bold text-lg mb-2" style="color:#FFFFFF;">Creative Community</h3>
+       <p class="text-sm" style="color:rgba(255,255,255,0.65);">150+ design clubs and collaborations with students worldwide.</p>
+      </div>
+      <div class="fade-up rounded-2xl p-6" style="background:rgba(233,75,143,0.1); border:1px solid rgba(233,75,143,0.2); transition-delay:0.3s;">
+       <i data-lucide="globe" class="w-8 h-8 mb-4" style="color:#E94B8F;"></i>
+       <h3 class="font-display font-bold text-lg mb-2" style="color:#FFFFFF;">Global Internships</h3>
+       <p class="text-sm" style="color:rgba(255,255,255,0.65);">Design internships in Paris, Milan, New York, and beyond.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Admissions -->
+   <section id="admissions" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="fade-up">
+     <p class="text-sm font-semibold tracking-[0.25em] uppercase mb-3" style="color:#E94B8F;">Join Us</p>
+     <h2 id="admissions-title" class="font-display font-bold text-3xl md:text-5xl mb-4" style="color:#1A1A1A;">Admissions</h2>
+     <p class="text-lg max-w-2xl mb-12" style="color:#666666;">We practice holistic review — your portfolio and creative vision matter most.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+     <div class="fade-up rounded-2xl p-8" style="background:#FFFFFF; border:1px solid #E8E8E8;">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold" style="background:#E94B8F; color:#FFFFFF;">
+        1
+       </div>
+       <h3 class="font-display font-bold text-lg" style="color:#1A1A1A;">NATA/UCEED</h3>
+      </div>
+      <p class="text-sm mb-3" style="color:#666666;">National Level Entrance Exam</p>
+      <p class="text-sm" style="color:#666666;">Qualify through National Aptitude Test in Architecture or Common Entrance Exam for Design with strong portfolio presentation.</p>
+     </div>
+     <div class="fade-up rounded-2xl p-8" style="background:#FFFFFF; border:1px solid #E8E8E8; transition-delay:0.1s;">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold" style="background:#E94B8F; color:#FFFFFF;">
+        2
+       </div>
+       <h3 class="font-display font-bold text-lg" style="color:#1A1A1A;">Portfolio Review</h3>
+      </div>
+      <p class="text-sm mb-3" style="color:#666666;">Submit Your Design Work</p>
+      <p class="text-sm" style="color:#666666;">Showcase your best design projects, sketches, and creative pursuits that demonstrate your unique artistic vision.</p>
+     </div>
+     <div class="fade-up rounded-2xl p-8" style="background:#FFFFFF; border:1px solid #E8E8E8; transition-delay:0.2s;">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold" style="background:#E94B8F; color:#FFFFFF;">
+        3
+       </div>
+       <h3 class="font-display font-bold text-lg" style="color:#1A1A1A;">Personal Interview</h3>
+      </div>
+      <p class="text-sm mb-3" style="color:#666666;">One-on-One Design Discussion</p>
+      <p class="text-sm" style="color:#666666;">Meet with faculty designers for an in-depth conversation about your creative goals and design philosophy.</p>
+     </div>
+    </div><!-- Tuition -->
+    <div class="fade-up mt-12 rounded-2xl p-8 md:p-10" style="background:#FFFFFF; border:1px solid #E8E8E8;">
+     <h3 class="font-display font-bold text-2xl mb-6" style="color:#1A1A1A;">Admission Details</h3>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div>
+       <p class="text-sm font-semibold uppercase tracking-wide mb-1" style="color:#666666;">Course Duration</p>
+       <p class="font-display font-bold text-2xl" style="color:#1A1A1A;">4 Years <span class="text-sm font-body font-normal" style="color:#666666;">Full-time</span></p>
+      </div>
+      <div>
+       <p class="text-sm font-semibold uppercase tracking-wide mb-1" style="color:#666666;">Intake Per Program</p>
+       <p class="font-display font-bold text-2xl" style="color:#E94B8F;">60 Students</p>
+      </div>
+      <div>
+       <p class="text-sm font-semibold uppercase tracking-wide mb-1" style="color:#666666;">Selection Rate</p>
+       <p class="font-display font-bold text-2xl" style="color:#1A1A1A;">~8% Accepted</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA -->
+   <section id="cta" class="relative grain overflow-hidden" style="background-color:#1A1A1A;">
+    <div class="max-w-4xl mx-auto px-6 py-24 text-center relative z-10">
+     <div class="fade-up">
+      <h2 id="cta-heading" class="font-display font-bold text-3xl md:text-5xl mb-6" style="color:#FFFFFF;">Begin Your Design Journey</h2>
+      <p class="text-lg mb-10 max-w-xl mx-auto" style="color:rgba(255,255,255,0.7);">Take the first step towards an extraordinary career in fashion design. Apply now to NIFT Delhi.</p>
+      <form id="info-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+       <label for="email-input" class="sr-only">Your email</label> <input id="email-input" type="email" placeholder="Enter your email" required class="flex-1 px-5 py-3.5 rounded-full text-sm font-medium outline-none" style="background:rgba(255,255,255,0.1); color:#FFFFFF; border:1px solid rgba(255,255,255,0.2);"> <button type="submit" class="px-7 py-3.5 rounded-full font-semibold text-sm transition-all hover:scale-105" style="background-color:#E94B8F; color:#FFFFFF;">Request Info</button>
+      </form>
+      <p id="form-msg" class="text-sm mt-4 hidden" style="color:#E94B8F;"></p>
+     </div>
+    </div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full opacity-5" style="background:#FFFFFF; filter:blur(120px);"></div>
+   </section><!-- Footer -->
+   <footer class="border-t px-6 py-12" style="border-color:#E8E8E8; background-color:#FFFFFF;">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4">
+       <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color:#1A1A1A;">
+        <i data-lucide="graduation-cap" class="w-4 h-4" style="color:#FFFFFF;"></i>
+       </div><span class="font-display font-bold" style="color:#1A1A1A;">NIFT Delhi</span>
+      </div>
+      <p class="text-sm" style="color:#666666;">India's Premier Fashion Institute<br>
+        New Delhi, India</p>
+     </div>
+     <div>
+      <h4 class="font-semibold text-sm mb-3" style="color:#1A1A1A;">Programs</h4>
+      <ul class="space-y-2 text-sm" style="color:#666666;">
+       <li>Fashion Design</li>
+       <li>Textile Design</li>
+       <li>Fashion Entrepreneurship</li>
+       <li>Accessory Design</li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold text-sm mb-3" style="color:#1A1A1A;">Design Studios</h4>
+      <ul class="space-y-2 text-sm" style="color:#666666;">
+       <li>Virtual Tour</li>
+       <li>Design Labs</li>
+       <li>Fashion Shows</li>
+       <li>Global Exchange</li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold text-sm mb-3" style="color:#1A1A1A;">Connect</h4>
+      <div class="flex gap-3">
+       <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#F5F5F5;"><i data-lucide="twitter" class="w-4 h-4" style="color:#1A1A1A;"></i>
+       </div>
+       <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#F5F5F5;"><i data-lucide="instagram" class="w-4 h-4" style="color:#1A1A1A;"></i>
+       </div>
+       <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#F5F5F5;"><i data-lucide="linkedin" class="w-4 h-4" style="color:#1A1A1A;"></i>
+       </div>
+       <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#F5F5F5;"><i data-lucide="facebook" class="w-4 h-4" style="color:#1A1A1A;"></i>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t text-center" style="border-color:#E8E8E8;">
+     <p class="text-xs" style="color:#666666;">© 2025 NIFT Delhi. All rights reserved. This is a sample website.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+  const defaultConfig = {
+    background_color: '#FFFFFF',
+    surface_color: '#F8F6F6',
+    text_color: '#1A1A1A',
+    primary_action_color: '#E94B8F',
+    secondary_action_color: '#999999',
+    font_family: 'Playfair Display',
+    font_size: 16,
+    site_title: 'NIFT Delhi',
+    hero_heading: 'Craft Your Creative Legacy',
+    hero_subtext: 'Master the art of fashion design at India\'s most prestigious design institution in the heart of New Delhi.',
+    academics_title: 'Design Disciplines',
+    campus_title: 'Design Studio Life',
+    admissions_title: 'Join Our Studio',
+    cta_heading: 'Begin Your Design Journey'
+  };
+
+  function applyConfig(config) {
+    const c = key => config[key] || defaultConfig[key];
+    const bg = c('background_color');
+    const surface = c('surface_color');
+    const text = c('text_color');
+    const primary = c('primary_action_color');
+    const secondary = c('secondary_action_color');
+    const fontFamily = c('font_family');
+    const baseSize = c('font_size');
+
+    const app = document.getElementById('app');
+    app.style.backgroundColor = bg;
+
+    // Nav
+    const navBar = document.getElementById('nav-bar');
+    navBar.style.background = bg + 'E6';
+    navBar.style.borderColor = secondary + '33';
+
+    // Nav logo bg
+    navBar.querySelector('.w-10').style.backgroundColor = text;
+    document.getElementById('site-title').textContent = c('site_title');
+    document.getElementById('site-title').style.color = text;
+
+    // Nav links
+    navBar.querySelectorAll('nav a:not([style*="background"])').forEach(a => { a.style.color = text; });
+    const applyBtn = navBar.querySelector('nav a[href="#cta"]');
+    if (applyBtn) { applyBtn.style.backgroundColor = primary; applyBtn.style.color = bg; }
+
+    // Hero
+    const heroSection = document.querySelector('.hero-pattern');
+    heroSection.style.backgroundColor = text;
+    document.getElementById('hero-heading').textContent = c('hero_heading');
+    document.getElementById('hero-heading').style.color = bg;
+    document.getElementById('hero-subtext').textContent = c('hero_subtext');
+    heroSection.querySelectorAll('p.tracking-\\[0\\.3em\\]').forEach(p => p.style.color = primary);
+    heroSection.querySelectorAll('a[href="#cta"]').forEach(a => { a.style.backgroundColor = primary; a.style.color = bg; });
+
+    // Stats
+    document.querySelectorAll('.stat-card').forEach(card => {
+      card.style.backgroundColor = bg;
+      card.style.borderColor = secondary + '33';
+      card.querySelector('.font-display').style.color = primary;
+      card.querySelector('.text-sm').style.color = secondary;
+    });
+
+    // Academics
+    document.getElementById('academics-title').textContent = c('academics_title');
+    document.getElementById('academics-title').style.color = text;
+
+    document.querySelectorAll('.program-card').forEach(card => {
+      card.style.backgroundColor = surface;
+      card.style.borderColor = secondary + '33';
+      card.querySelector('.w-12').style.backgroundColor = text;
+      card.querySelector('h3').style.color = text;
+      card.querySelectorAll('p').forEach(p => p.style.color = secondary);
+    });
+
+    // Campus
+    document.getElementById('campus-title').textContent = c('campus_title');
+    document.getElementById('campus-title').style.color = bg;
+    const campusSection = document.getElementById('campus');
+    campusSection.style.backgroundColor = text;
+
+    // Admissions
+    document.getElementById('admissions-title').textContent = c('admissions_title');
+    document.getElementById('admissions-title').style.color = text;
+    document.querySelectorAll('#admissions .rounded-full.flex').forEach(el => {
+      el.style.backgroundColor = primary;
+      el.style.color = bg;
+    });
+
+    // CTA
+    document.getElementById('cta-heading').textContent = c('cta_heading');
+    document.getElementById('cta-heading').style.color = bg;
+    const ctaSection = document.getElementById('cta');
+    ctaSection.style.backgroundColor = text;
+    ctaSection.querySelector('button').style.backgroundColor = primary;
+    ctaSection.querySelector('button').style.color = bg;
+
+    // Fonts
+    const displayStack = `${fontFamily}, Georgia, serif`;
+    const bodyStack = `DM Sans, sans-serif`;
+    document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = displayStack);
+    document.querySelectorAll('.font-body, p, span, a, li, label, input, button').forEach(el => {
+      if (!el.classList.contains('font-display')) el.style.fontFamily = bodyStack;
+    });
+
+    // Font sizing
+    document.getElementById('hero-heading').style.fontSize = `${baseSize * 3.5}px`;
+    document.getElementById('hero-subtext').style.fontSize = `${baseSize * 1.25}px`;
+    document.querySelectorAll('h2.font-display').forEach(el => el.style.fontSize = `${baseSize * 2.5}px`);
+    document.querySelectorAll('h3.font-display').forEach(el => el.style.fontSize = `${baseSize * 1.25}px`);
+
+    // Footer
+    const footer = document.querySelector('footer');
+    footer.style.backgroundColor = bg;
+    footer.style.borderColor = secondary + '33';
+  }
+
+  // Form handler
+  document.getElementById('info-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.textContent = '✓ Thanks! We\'ll be in touch soon.';
+    msg.classList.remove('hidden');
+    this.reset();
+    setTimeout(() => msg.classList.add('hidden'), 4000);
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Element SDK
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => config.font_family || defaultConfig.font_family,
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => config.font_size || defaultConfig.font_size,
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['site_title', config.site_title || defaultConfig.site_title],
+      ['hero_heading', config.hero_heading || defaultConfig.hero_heading],
+      ['hero_subtext', config.hero_subtext || defaultConfig.hero_subtext],
+      ['academics_title', config.academics_title || defaultConfig.academics_title],
+      ['campus_title', config.campus_title || defaultConfig.campus_title],
+      ['admissions_title', config.admissions_title || defaultConfig.admissions_title],
+      ['cta_heading', config.cta_heading || defaultConfig.cta_heading]
+    ])
+  });
+
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9eb9c08675cc40d5',t:'MTc3NjA3NTc3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
